@@ -19,7 +19,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  BASE_IMAGE_REVISION: r24
+  BASE_IMAGE_REVISION: r25
   WORDPRESS_VER: '7.2'
 
 jobs:
