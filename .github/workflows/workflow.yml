@@ -20,7 +20,7 @@ concurrency:
 
 env:
   BASE_IMAGE_REVISION: r24
-  WORDPRESS_VER: '7.1.5'
+  WORDPRESS_VER: '7.2'
 
 jobs:
   build:
@@ -40,7 +40,7 @@ jobs:
       - uses: actions/checkout@v6
       - name: Build and test
         env:
-          WORDPRESS_VER: '7.1.5'
+          WORDPRESS_VER: '7.2'
           PHP_VER: ${{ matrix.php }}
           ARCH: ${{ matrix.arch }}
         run: |
@@ -55,7 +55,7 @@ jobs:
         id: arch-image
         if: github.event_name == 'push'
         env:
-          WORDPRESS_VER: '7.1.5'
+          WORDPRESS_VER: '7.2'
           PHP_VER: ${{ matrix.php }}
           ARCH: ${{ matrix.arch }}
         run: echo "image=$(make --no-print-directory -s image-ref)" >> "$GITHUB_OUTPUT"
